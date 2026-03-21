@@ -11,6 +11,7 @@ import { RedditModule } from './modules/reddit/reddit.module';
 import { TwitterModule } from './modules/twitter/twitter.module';
 import { AiStoryModule } from './modules/ai-story/ai-story.module';
 import { HookModule } from './modules/hook/hook.module';
+import { VoiceoverPrepModule } from './modules/voiceover/voiceover-prep.module';
 
 @Module({
   imports: [
@@ -34,6 +35,7 @@ import { HookModule } from './modules/hook/hook.module';
     TwitterModule,
     AiStoryModule,
     HookModule,
+    VoiceoverPrepModule,
   ],
 })
 export class AppModule {}
