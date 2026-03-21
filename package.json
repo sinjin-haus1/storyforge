@@ -1,0 +1,43 @@
+{
+  "name": "storyforge",
+  "version": "1.0.0",
+  "description": "AI-powered tool that monitors Reddit/Twitter for viral stories and auto-generates faceless YouTube video scripts",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "start:dev": "ts-node src/main.ts",
+    "start:prod": "node dist/main.js"
+  },
+  "keywords": [
+    "faceless",
+    "youtube",
+    "script-generator",
+    "ai",
+    "content-automation"
+  ],
+  "author": "sinjin.haus",
+  "license": "MIT",
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.16",
+    "@nestjs/testing": "^11.1.17",
+    "@types/node": "^25.5.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@nestjs/apollo": "^13.2.4",
+    "@nestjs/common": "^11.1.17",
+    "@nestjs/core": "^11.1.17",
+    "@nestjs/graphql": "^13.2.4",
+    "@nestjs/mongoose": "^11.0.4",
+    "@nestjs/platform-express": "^11.1.17",
+    "apollo-server-express": "^3.13.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.4",
+    "graphql": "^16.13.1",
+    "mongoose": "^9.3.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  }
+}
