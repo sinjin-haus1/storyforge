@@ -1,4 +1,7 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, OnModuleInit } from '@nestjs/common';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model } from 'mongoose';
+import { Script, ScriptDocument } from './script.schema';
 
 export interface GeneratedScript {
   title: string;
@@ -9,6 +12,8 @@ export interface GeneratedScript {
   fullScript: string;
   estimatedDuration: number; // seconds
   tags: string[];
+  videoStyle?: string;
+  tone?: string;
 }
 
 export interface HookOption {
@@ -17,8 +22,16 @@ export interface HookOption {
 }
 
 @Injectable()
-export class ScriptService {
-  
+export class ScriptService implements OnModuleInit {
+  constructor(
+    @InjectModel(Script.name)
+    private scriptModel: Model<ScriptDocument>,
+  ) {}
+
+  async onModuleInit() {
+    // Initialize if needed
+  }
+
   /**
    * Generate a faceless YouTube script from a story
    * In production, this would call an LLM API
@@ -28,6 +41,9 @@ export class ScriptService {
     content: string;
     source: string;
     author?: string;
+    storyId?: string;
+    videoStyle?: string;
+    tone?: string;
   }): Promise<GeneratedScript> {
     // Generate AI-powered script based on story
     // This is a placeholder - would integrate with OpenAI/MiniMax/etc
@@ -41,7 +57,7 @@ export class ScriptService {
     const fullScript = `${intro}\n\n${body}\n\n${outro}`;
     const estimatedDuration = Math.ceil(fullScript.split(' ').length / 150 * 60); // ~150 wpm
     
-    return {
+    const scriptData = {
       title,
       hook,
       intro,
@@ -50,7 +66,77 @@ export class ScriptService {
       fullScript,
       estimatedDuration,
       tags: this.generateTags(story.title, story.source),
+      videoStyle: story.videoStyle || 'narrative',
+      tone: story.tone || 'neutral',
     };
+
+    // Save to database
+    if (story.storyId) {
+      await this.saveScript({
+        ...scriptData,
+        storyId: story.storyId,
+      });
+    }
+
+    return scriptData;
+  }
+
+  /**
+   * Save a generated script to the database
+   */
+  async saveScript(script: {
+    storyId: string;
+    title: string;
+    hook: string;
+    intro: string;
+    body: string;
+    outro: string;
+    fullScript: string;
+    estimatedDuration: number;
+    tags: string[];
+    videoStyle?: string;
+    tone?: string;
+  }): Promise<ScriptDocument> {
+    const newScript = new this.scriptModel(script);
+    return newScript.save();
+  }
+
+  /**
+   * Get all generated scripts
+   */
+  async getScripts(approved?: boolean, limit: number = 25): Promise<ScriptDocument[]> {
+    const query: any = {};
+    if (approved !== undefined) query.isApproved = approved;
+    
+    return this.scriptModel
+      .find(query)
+      .sort({ createdAt: -1 })
+      .limit(limit)
+      .exec();
+  }
+
+  /**
+   * Get script by ID
+   */
+  async getScriptById(id: string): Promise<ScriptDocument | null> {
+    return this.scriptModel.findById(id).exec();
+  }
+
+  /**
+   * Approve a script
+   */
+  async approveScript(id: string): Promise<ScriptDocument | null> {
+    return this.scriptModel
+      .findByIdAndUpdate(id, { isApproved: true, approvedAt: new Date() }, { new: true })
+      .exec();
+  }
+
+  /**
+   * Delete a script
+   */
+  async deleteScript(id: string): Promise<boolean> {
+    const result = await this.scriptModel.findByIdAndDelete(id).exec();
+    return !!result;
   }
 
   /**
