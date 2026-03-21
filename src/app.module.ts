@@ -9,6 +9,7 @@ import { TrendModule } from './modules/trend/trend.module';
 import { ScriptModule } from './modules/script/script.module';
 import { RedditModule } from './modules/reddit/reddit.module';
 import { TwitterModule } from './modules/twitter/twitter.module';
+import { AiStoryModule } from './modules/ai-story/ai-story.module';
 
 @Module({
   imports: [
@@ -30,6 +31,7 @@ import { TwitterModule } from './modules/twitter/twitter.module';
     ScriptModule,
     RedditModule,
     TwitterModule,
+    AiStoryModule,
   ],
 })
 export class AppModule {}
