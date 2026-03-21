@@ -7,6 +7,7 @@ import { join } from 'path';
 import { StoryModule } from './modules/story/story.module';
 import { TrendModule } from './modules/trend/trend.module';
 import { ScriptModule } from './modules/script/script.module';
+import { RedditModule } from './modules/reddit/reddit.module';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { ScriptModule } from './modules/script/script.module';
     StoryModule,
     TrendModule,
     ScriptModule,
+    RedditModule,
   ],
 })
 export class AppModule {}
